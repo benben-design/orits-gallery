@@ -31,7 +31,7 @@ import { fontVariables } from '@/app/fonts';
  */
 
 export const metadata = {
-  title: 'Design system · Orit Bar Shai',
+  title: 'Design system · Orit Bar-Shai',
   robots: {
     index: false,
     follow: false,

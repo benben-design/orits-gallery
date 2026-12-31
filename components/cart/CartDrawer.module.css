@@ -51,9 +51,15 @@
   --drawer-hidden-shift: 100%;
 }
 
+/*
+  Visible at once on the way in, and only the slide takes time. While visibility
+  was part of the transition the panel was still hidden when the script moved
+  focus into it, and focusing something hidden fails without a word.
+*/
 .open {
   transform: translateX(0);
   visibility: visible;
+  transition: transform var(--duration-slow) var(--ease), visibility 0s;
 }
 
 /*

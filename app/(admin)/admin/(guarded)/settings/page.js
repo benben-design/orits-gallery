@@ -5,7 +5,7 @@ import { getDictionary } from '@/lib/i18n/dictionaries';
 import { adminLocale } from '@/lib/i18n/config';
 import { requireAdminSession } from '@/lib/auth/admin-guard';
 import { isTranslationConfigured } from '@/lib/translate';
-import { getSiteSettings } from '@/lib/data/settings-repository';
+import { getBusinessDetails, getSiteSettings } from '@/lib/data/settings-repository';
 import { settingsToFormValues } from '@/lib/data/settings-input';
 import {
   saveSettings,
@@ -25,11 +25,11 @@ import styles from './page.module.css';
 
 /**
  * /admin/settings — the studio's own facts: the About text, how to reach her,
- * her social pages, and what delivery costs.
+ * her social pages, what delivery costs, and who is selling.
  *
  * One form for all of it rather than a page per field, because they are one
  * kind of thing — she opens this page rarely, changes one or two lines, and
- * saves. The single row it edits is migration 011's.
+ * saves. The single row it edits is migration 011's, with 017's columns.
  *
  * Guarded, and guarded **before** the read, like every page in this group. The
  * save is a Server Action that checks the session itself, because this guard
@@ -49,8 +49,8 @@ export default async function AdminSettingsPage({ searchParams }) {
   const dictionary = await getDictionary(adminLocale);
   const copy = dictionary.admin.settings;
 
-  const settings = await getSiteSettings();
-  const formValues = settingsToFormValues(settings);
+  const [settings, business] = await Promise.all([getSiteSettings(), getBusinessDetails()]);
+  const formValues = settingsToFormValues(settings, business);
 
   /*
     The upload panel's wording is the work form's, except where it would be

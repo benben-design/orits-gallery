@@ -127,6 +127,11 @@ export default async function SiteLayout({ children, params }) {
     status: dictionary.status,
     price: dictionary.price,
     artwork: dictionary.artwork,
+    /** The two titles the purchase dialog links by, not the pages' text. */
+    policies: {
+      terms: dictionary.legal.terms.title,
+      privacy: dictionary.legal.privacy.title,
+    },
   };
 
   /** Built once, for the floating button and the error page's offer to write. */

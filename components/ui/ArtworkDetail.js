@@ -7,6 +7,7 @@ import AddToCart from '@/components/cart/AddToCart';
 import ArtworkViewer from './ArtworkViewer';
 import { VIEW_INDEX_ATTRIBUTE } from './viewTrigger';
 import ArtworkAssurances from './ArtworkAssurances';
+import { isOnlinePaymentEnabled } from '@/lib/sales-mode';
 import ArtworkGallery from './ArtworkGallery';
 import AskAboutWork from './AskAboutWork';
 import { getStatusPresentation, isBuyable } from './statusPresentation';
@@ -449,6 +450,7 @@ export default function ArtworkDetail({ work, locale, dictionary, settings = nul
                     ? { shippingFee: settings.shippingFee, selfPickupOffered: settings.selfPickupOffered }
                     : null
                 }
+                onlinePayment={isOnlinePaymentEnabled()}
               />
               <AskAboutWork
                 work={work}

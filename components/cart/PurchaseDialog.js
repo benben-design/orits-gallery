@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useId, useRef } from 'react';
+import Link from 'next/link';
 import { Mail, Phone, X } from 'lucide-react';
 import WhatsAppIcon from '@/components/ui/WhatsAppIcon';
 import { lockPageScroll } from '@/components/ui/lockPageScroll';
@@ -8,6 +9,8 @@ import { chargeableAmount } from '@/lib/cart/cart-contents';
 import { purchaseWhatsappHref } from '@/lib/cart/purchase-message';
 import { displayPhone, mailtoHref, telHref } from '@/lib/contact';
 import { formatPrice } from '@/lib/format';
+import { localeHref } from '@/lib/i18n/config';
+import { interpolate } from '@/lib/i18n/interpolate';
 import styles from './PurchaseDialog.module.css';
 
 /**
@@ -31,6 +34,10 @@ import styles from './PurchaseDialog.module.css';
  * Phone and email follow as quiet rows, the contact page's own treatment. A
  * detail left empty in the settings is not drawn — `null` is the only way the
  * settings say "not provided", so there is no placeholder to filter.
+ *
+ * **The terms and the privacy policy close it, in one quiet line.** They open in
+ * a new tab, like WhatsApp: following one in place would leave this dialog
+ * standing open over the page it led to, or close it and lose the paintings.
  *
  * **A native `<dialog>` opened with `showModal()`**, like the full-screen view:
  * the page behind is inert, focus moves in (to the close button, the first
@@ -105,6 +112,11 @@ export default function PurchaseDialog({ purchase, contact, siteOrigin, dictiona
     { key: 'phone', label: copy.purchasePhone, Icon: Phone, href: telHref(contact.phone), value: displayPhone(contact.phone) },
     { key: 'email', label: copy.purchaseEmail, Icon: Mail, href: mailtoHref(contact.email), value: contact.email },
   ].filter((row) => row.href);
+
+  const policies = [
+    { key: 'terms', path: '/legal/terms', title: dictionary.policies.terms },
+    { key: 'privacy', path: '/legal/privacy', title: dictionary.policies.privacy },
+  ];
 
   return (
     <dialog
@@ -185,6 +197,23 @@ export default function PurchaseDialog({ purchase, contact, siteOrigin, dictiona
               ))}
             </ul>
           ) : null}
+
+          <div className={styles.policies}>
+            {policies.map(({ key, path, title }) => (
+              /* Not prefetched: see the footer, which links to the same terms. */
+              <Link
+                key={key}
+                href={localeHref(locale, path)}
+                prefetch={false}
+                className={styles.policy}
+                target="_blank"
+                rel="noopener"
+                aria-label={interpolate(copy.purchasePolicyNewTab, { title })}
+              >
+                {title}
+              </Link>
+            ))}
+          </div>
         </div>
       ) : null}
     </dialog>

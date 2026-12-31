@@ -1,0 +1,107 @@
+/* The heading treatment the other content pages use. */
+.title {
+  font-size: var(--text-page);
+  font-weight: var(--weight-heading);
+  margin-block-start: var(--space-3);
+}
+
+.updated {
+  margin-block-start: var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+/* Long prose, so the narrower of the two reading widths. */
+.body {
+  max-inline-size: var(--measure-prose);
+}
+
+/* A followed link clears the sticky header by the page's own scroll padding. */
+.section {
+  margin-block-start: var(--space-8);
+}
+
+/*
+  Focused by following a link and never by tabbing, so it needs no ring: the
+  heading at the top of the screen already says where the reader is.
+*/
+.section:focus {
+  outline: none;
+}
+
+.heading {
+  font-size: var(--text-section);
+  font-weight: var(--weight-heading);
+  line-height: var(--leading-snug);
+  text-wrap: balance;
+}
+
+.section p {
+  margin-block-start: var(--space-3);
+  text-wrap: pretty;
+}
+
+.section h3 {
+  margin-block-start: var(--space-6);
+  font-size: var(--text-md);
+  font-weight: var(--weight-heading);
+  line-height: var(--leading-snug);
+}
+
+/* A link inside or under the prose: underlined, so it is not told by hue. */
+.link {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: var(--border-hairline);
+  text-underline-offset: 0.2em;
+  overflow-wrap: anywhere;
+}
+
+.links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  margin-block-start: var(--space-2);
+}
+
+/* A thumb's height for each, like every other list of links on the site. */
+.links a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+}
+
+/* The seller's details, and the contact person's: what it is, then the value. */
+.details {
+  margin-block-start: var(--space-3);
+}
+
+.detail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--space-3);
+  min-block-size: 2.75rem;
+}
+
+.detailLabel {
+  color: var(--text-muted);
+}
+
+.detailValue {
+  margin: 0;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+/* A number or an address in Latin script keeps its own order inside Hebrew. */
+.ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+@media (hover: hover) {
+  .link:hover {
+    color: var(--accent-hover);
+  }
+}

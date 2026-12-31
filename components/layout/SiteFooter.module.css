@@ -72,6 +72,8 @@
   font-weight: var(--weight-title);
   line-height: var(--leading-snug);
   color: var(--text-primary);
+  /* Her name has a hyphen, and a line that broke at it split the name in two. */
+  text-wrap: balance;
 }
 
 /* Two to a row on a phone: four short lists stacked one under another were
@@ -120,6 +122,14 @@
   max-inline-size: 100%;
   overflow-wrap: anywhere;
   transition: color var(--duration) var(--ease);
+}
+
+/* The way to cancel a purchase: ink and a rule, so it is found when looked for. */
+.prominent {
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-decoration-thickness: var(--border-hairline);
+  text-underline-offset: 0.2em;
 }
 
 /*

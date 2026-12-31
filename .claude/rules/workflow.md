@@ -113,9 +113,29 @@ in exactly the same way and then merges on top — so `cpm` fires both
 deployments, and the branch preview always reflects what was merged.
 
 When either shorthand is typed, execute it without asking for further
-confirmation. `cpm` puts code in front of real buyers, so make sure the commit
-message is one he would want to read back later — and if the spelling rule above
-applies to it, apply it.
+confirmation, except for a migration missing on Neon, below. `cpm`
+puts code in front of real buyers, so make sure the commit message is one he would
+want to read back later — and if the spelling rule above applies to it, apply it.
+
+### `cpm` checks Neon's migrations before it merges
+
+A merge deploys, and code that is ahead of the production database fails there.
+So after the branch is pushed and **before the merge**:
+
+1. **Ask Neon what it has had**, read-only, through the Neon MCP. Compare the
+   columns, constraints and indexes of its `production` branch with the local
+   database, and check that the local one has every file in
+   `database/migrations/`. There is no ledger, so nothing else can answer. A
+   migration that only changes data does not show in that comparison: check the
+   data it changes.
+2. **All there**: say so in one line and merge.
+3. **Something missing**: do not merge. Name the files and what each one does,
+   and **ask for approval to run them through the Neon MCP**. `cpm` is not that
+   approval, and an approval covers only the files it was given for.
+4. **Once approved**, run them in numeric order, stop at the first error, repeat
+   the comparison, and only then merge.
+
+If Neon cannot be reached, say so and do not merge.
 
 ## Name the chat after every `cp` and `cpm`
 
@@ -160,10 +180,8 @@ arrive two at a time, and their automatic titles already say what they covered.
 
 **No rules file may state which branch is active.** Not this one, not any other.
 
-The previous project's `workflow.md` carried a line reading `Active branch: main`.
-It was wrong for weeks and was believed anyway, because a rules file is read as
-authoritative and nobody thinks to verify it against reality. A stale fact in a
-trusted file is worse than no fact at all.
+A rules file is read as authoritative and nobody verifies it against reality, so
+a stale fact in it is worse than no fact at all.
 
 Git already knows. If you need the current branch, read it:
 
@@ -207,10 +225,26 @@ start in the right place, not to narrate the journey.
 
 ## Keeping the rules honest
 
-These rules files are read at the start of every session, so a stale one causes
-real damage. When a change makes one wrong — a new route, a new component, a
-decision reversed — update it in the same change. `app-files.md` and
-`project.md`'s status table go stale fastest.
+A stale rule causes real damage, because it is believed. When a change makes one
+wrong — a new route, a new component, a decision reversed — update it in the same
+change. `app-files.md` and "Where things stand" in `project.md` go stale
+fastest.
+
+These files are kept small on purpose:
+
+- **Only `role.md`, `workflow.md` and `project.md` load in every session.** The
+  rest carry a `paths:` list and load when a matching file is read, written or
+  edited. A new rule goes in the file that owns its subject, not in a launch file.
+- **State a rule once.** The invariants in `project.md` are the only repeat.
+- **Do not restate what a code comment already explains**, and do not write down
+  history: no "used to be", no build log. Git holds it. Keep a rejected
+  alternative only when knowing it stops somebody from choosing it again.
+- **A pattern must not contain the bracketed folder names.** An unescaped `[`
+  starts a character class, so `[locale]` matches nothing. Use wide patterns such
+  as `'app/**/art/**'`, in single quotes. Broken frontmatter is ignored silently
+  and the file then loads in every session.
+- **A path-scoped file must stay under 40,000 characters**, or only its start
+  arrives. Aim for 20,000.
 
 ## CLAUDE.md stays empty
 

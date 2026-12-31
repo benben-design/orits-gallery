@@ -42,8 +42,28 @@ export default function SiteFooter({ locale, dictionary, year, contact }) {
   const phoneHref = telHref(contact.phone);
   const emailHref = mailtoHref(contact.email);
 
+  /*
+    **The way to cancel comes first, in full ink.** Israeli law wants it plainly
+    visible, on the homepage included, and the footer is what every page shares.
+
+    **It is a plain `<a>`, the one internal link here that is not next/link**,
+    because it leads to a place inside a page. Next scrolls there but leaves the
+    keyboard on this link, down in the footer, and pressed a second time it does
+    nothing at all (measured, 16.4.2). The browser does both properly.
+
+    **The terms are not prefetched.** Next would otherwise fetch that page in the
+    background from every page that shows this footer, and it carries the
+    seller's ID number and address: they load when somebody asks for them.
+  */
+  const cancelHref = localeHref(locale, '/legal/shipping-returns#cancel');
+
   const legal = [
-    { key: 'terms', href: localeHref(locale, '/legal/terms'), label: dictionary.legal.terms.title },
+    {
+      key: 'terms',
+      href: localeHref(locale, '/legal/terms'),
+      label: dictionary.legal.terms.title,
+      prefetch: false,
+    },
     { key: 'shipping', href: localeHref(locale, '/legal/shipping-returns'), label: dictionary.legal.shipping.title },
     { key: 'privacy', href: localeHref(locale, '/legal/privacy'), label: dictionary.legal.privacy.title },
     { key: 'accessibility', href: localeHref(locale, '/legal/accessibility'), label: dictionary.legal.accessibility.title },
@@ -124,9 +144,14 @@ export default function SiteFooter({ locale, dictionary, year, contact }) {
             <section className={styles.column}>
               <h2 className={styles.columnTitle}>{dictionary.footer.legalLabel}</h2>
               <ul className={styles.list}>
+                <li>
+                  <a href={cancelHref} className={styles.link + ' ' + styles.prominent}>
+                    {dictionary.footer.cancelPurchase}
+                  </a>
+                </li>
                 {legal.map((item) => (
                   <li key={item.key}>
-                    <Link href={item.href} className={styles.link}>
+                    <Link href={item.href} prefetch={item.prefetch} className={styles.link}>
                       {item.label}
                     </Link>
                   </li>

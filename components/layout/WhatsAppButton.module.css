@@ -198,6 +198,37 @@
  * Not on paper. A fixed element prints on the first page, over whatever is
  * beneath it, and a link to a chat is worth nothing there anyway.
  */
+/*
+  What the keyboard reaches comes to rest above whatever is fixed to the foot of
+  the screen, not behind it: this button everywhere, and the buy bar or the
+  cart's total bar beneath it on a phone. The header does the same for the top
+  edge (SiteHeader.module.css). Nothing at rest moves.
+*/
+:global(html) {
+  scroll-padding-block-end: calc(
+    var(--contact-button-inset) + var(--contact-button-size) + var(--space-3) +
+      env(safe-area-inset-bottom)
+  );
+}
+
+@media (max-width: 59.999rem) {
+  :global(html:has([data-buy-bar])) {
+    scroll-padding-block-end: calc(
+      var(--buy-bar-height) + var(--contact-button-inset) + var(--contact-button-size) +
+        var(--space-3) + env(safe-area-inset-bottom)
+    );
+  }
+}
+
+@media (max-width: 39.999rem) {
+  :global(html:has([data-cart-bar])) {
+    scroll-padding-block-end: calc(
+      var(--buy-bar-height) + var(--contact-button-inset) + var(--contact-button-size) +
+        var(--space-3) + env(safe-area-inset-bottom)
+    );
+  }
+}
+
 /**
  * On an artwork page on a phone, the buy bar takes the foot of the screen while
  * the real buy controls are scrolled away — and this rises to sit just above it,

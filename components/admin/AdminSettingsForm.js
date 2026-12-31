@@ -283,6 +283,66 @@ export default function AdminSettingsForm({
         {hint('selfPickupOffered')}
       </fieldset>
 
+      {/* ---- Business details --------------------------------------- *
+        Who is selling, for the terms page and nowhere else.
+
+        **The English address is typed, never machine-translated**, unlike the
+        About text above: translating it would send a private person's address
+        to an outside service. The dir on the English box is the one an English
+        field carries everywhere in the admin.
+      */}
+      <fieldset className={styles.group}>
+        <legend className={styles.legend}>{labels.sections.business}</legend>
+
+        {hint('business')}
+
+        <div className={styles.row}>
+          <div className={styles.field}>
+            <label className={styles.label} htmlFor="businessNumber">
+              {labels.businessNumber}
+            </label>
+            <input
+              className={styles.input}
+              type="text"
+              inputMode="numeric"
+              dir="ltr"
+              autoComplete="off"
+              {...field('businessNumber')}
+            />
+            {hint('businessNumber')}
+            <FieldError name="businessNumber" message={errorFor('businessNumber')} />
+          </div>
+        </div>
+
+        <div className={styles.field}>
+          <label className={styles.label} htmlFor="businessAddressHe">
+            {labels.businessAddressHe}
+          </label>
+          <input
+            className={styles.input}
+            type="text"
+            autoComplete="off"
+            {...field('businessAddressHe')}
+          />
+          <FieldError name="businessAddressHe" message={errorFor('businessAddressHe')} />
+        </div>
+
+        <div className={styles.field}>
+          <label className={styles.label} htmlFor="businessAddressEn">
+            {labels.businessAddressEn}
+          </label>
+          <input
+            className={styles.input}
+            type="text"
+            dir="ltr"
+            autoComplete="off"
+            {...field('businessAddressEn')}
+          />
+          {hint('businessAddressEn')}
+          <FieldError name="businessAddressEn" message={errorFor('businessAddressEn')} />
+        </div>
+      </fieldset>
+
       {/* ---- Saving -------------------------------------------------- *
         The same gate as the work form, for the same reason: a disabled button
         rather than a refusal inside the action, because letting the submit
