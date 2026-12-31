@@ -160,10 +160,8 @@ arrive two at a time, and their automatic titles already say what they covered.
 
 **No rules file may state which branch is active.** Not this one, not any other.
 
-The previous project's `workflow.md` carried a line reading `Active branch: main`.
-It was wrong for weeks and was believed anyway, because a rules file is read as
-authoritative and nobody thinks to verify it against reality. A stale fact in a
-trusted file is worse than no fact at all.
+A rules file is read as authoritative and nobody verifies it against reality, so
+a stale fact in it is worse than no fact at all.
 
 Git already knows. If you need the current branch, read it:
 
@@ -207,10 +205,26 @@ start in the right place, not to narrate the journey.
 
 ## Keeping the rules honest
 
-These rules files are read at the start of every session, so a stale one causes
-real damage. When a change makes one wrong — a new route, a new component, a
-decision reversed — update it in the same change. `app-files.md` and
-`project.md`'s status table go stale fastest.
+A stale rule causes real damage, because it is believed. When a change makes one
+wrong — a new route, a new component, a decision reversed — update it in the same
+change. `app-files.md` and "Where things stand" in `project.md` go stale
+fastest.
+
+These files are kept small on purpose:
+
+- **Only `role.md`, `workflow.md` and `project.md` load in every session.** The
+  rest carry a `paths:` list and load when a matching file is read, written or
+  edited. A new rule goes in the file that owns its subject, not in a launch file.
+- **State a rule once.** The invariants in `project.md` are the only repeat.
+- **Do not restate what a code comment already explains**, and do not write down
+  history: no "used to be", no build log. Git holds it. Keep a rejected
+  alternative only when knowing it stops somebody from choosing it again.
+- **A pattern must not contain the bracketed folder names.** An unescaped `[`
+  starts a character class, so `[locale]` matches nothing. Use wide patterns such
+  as `'app/**/art/**'`, in single quotes. Broken frontmatter is ignored silently
+  and the file then loads in every session.
+- **A path-scoped file must stay under 40,000 characters**, or only its start
+  arrives. Aim for 20,000.
 
 ## CLAUDE.md stays empty
 
