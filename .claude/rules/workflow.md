@@ -113,9 +113,29 @@ in exactly the same way and then merges on top — so `cpm` fires both
 deployments, and the branch preview always reflects what was merged.
 
 When either shorthand is typed, execute it without asking for further
-confirmation. `cpm` puts code in front of real buyers, so make sure the commit
-message is one he would want to read back later — and if the spelling rule above
-applies to it, apply it.
+confirmation, except for a migration missing on Neon, below. `cpm`
+puts code in front of real buyers, so make sure the commit message is one he would
+want to read back later — and if the spelling rule above applies to it, apply it.
+
+### `cpm` checks Neon's migrations before it merges
+
+A merge deploys, and code that is ahead of the production database fails there.
+So after the branch is pushed and **before the merge**:
+
+1. **Ask Neon what it has had**, read-only, through the Neon MCP. Compare the
+   columns, constraints and indexes of its `production` branch with the local
+   database, and check that the local one has every file in
+   `database/migrations/`. There is no ledger, so nothing else can answer. A
+   migration that only changes data does not show in that comparison: check the
+   data it changes.
+2. **All there**: say so in one line and merge.
+3. **Something missing**: do not merge. Name the files and what each one does,
+   and **ask for approval to run them through the Neon MCP**. `cpm` is not that
+   approval, and an approval covers only the files it was given for.
+4. **Once approved**, run them in numeric order, stop at the first error, repeat
+   the comparison, and only then merge.
+
+If Neon cannot be reached, say so and do not merge.
 
 ## Name the chat after every `cp` and `cpm`
 

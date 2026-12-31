@@ -68,7 +68,7 @@ Development stays on the local Postgres.
   environment for the one command that needs it.
 - **Every migration is applied to both databases by hand, to Neon before the code that
   needs it deploys**, and then compared with the local schema. There is no ledger, so ask
-  the database.
+  the database. `cpm` does that before every merge: see workflow.md.
 - **What a missing migration does.** Without 011 or 017 the build fails and names it. **012 to
   016 do not fail the build**; they fail at runtime, on the live site:
   - 012: the first wrong password throws.
