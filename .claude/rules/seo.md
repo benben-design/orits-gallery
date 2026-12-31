@@ -42,8 +42,9 @@ declares them today; the sitemap declares them for every page. The others need t
 
 - **Generated from the locale list and the repositories, never kept by hand**, and it never spells out a language.
 - **Only pages that exist.** A stub indexed early is expensive to undo. Every public page is exactly one of three things in `lib/public-routes.js` and on
-  disk: a stub, a declared exclusion, or listed. `npm run check:sitemap` holds that in both directions. The four legal pages are stubs, and join the sitemap
-  the day they carry real copy.
+  disk: a stub, a declared exclusion, or listed. `npm run check:sitemap` holds that in both directions. No page is a stub today.
+- **The terms page is excluded for good**, after launch too, because it carries the artist's ID number and address. It says `noindex` itself and is **not named in
+  robots.txt**: a crawler told not to fetch it never reads the `noindex`, and the line would advertise the address. The other three legal pages are listed.
 - **About and contact are conditional.** With nothing filled in, each marks itself `noindex` and leaves the sitemap by the same test.
 - **The purchase flow is excluded on purpose**, and each of its pages says `noindex`. Being out of a sitemap does not stop a page being found.
 - **Published works only**, here, in hreflang and on every public surface.

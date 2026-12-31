@@ -1,8 +1,9 @@
 ---
 paths:
-  - 'components/{cart,checkout,artwork}/**'
+  - 'components/{cart,checkout,artwork,legal}/**'
+  - 'components/layout/SiteFooter.*'
   - 'lib/{cart,checkout,payments}/**'
-  - 'lib/{sales-mode,delivery,contact}.js'
+  - 'lib/{sales-mode,delivery,contact,legal-dates}.js'
   - 'lib/data/{orders-repository,works-repository,work-input,settings-repository,settings-input}.js'
   - 'app/**/{cart,checkout,order,orders,sale,delete,legal,settings}/**'
   - 'app/**/admin/actions.js'
@@ -146,6 +147,8 @@ a checkout. In contact mode:
 - **WhatsApp first, and the only filled accent**, with a message naming each
   painting with its link and the total. Phone and email follow when set. Instagram
   and Facebook are left out on purpose: this dialog is for buying.
+- **A quiet line links to the terms and the privacy policy**, in a new tab so that the
+  dialog is not lost.
 - **Nothing is recorded.** No order, no reservation. Marking the painting sold is
   hers, as for a sale at a fair.
 
@@ -164,13 +167,13 @@ a checkout. In contact mode:
   makes them the same size or shape, give the button another fill.
 - **The four assurances sit directly below the buttons, never between a buyer and
   the button.** The delivery line reads the site settings, so it cannot disagree
-  with the total at checkout.
+  with the total at checkout. **The fourth follows `SALES_MODE`**: "secure payment"
+  only when payment is online, and otherwise that the purchase is arranged personally.
 - **On a work that cannot be bought, the question to the artist is the page's
   action**, with a sentence true of its status: sold is gone, reserved may come
   free, not-for-sale never was.
 - **Say "14 days to cancel", never "to return".** Cancelling is the right the law
-  gives. The homepage's fourth promise is "directly from the artist"; secure
-  payment stays beside the button, where it is asked.
+  gives. The homepage's fourth promise is "directly from the artist".
 - The floating WhatsApp button is absent from checkout: nothing bright belongs
   beside the control that confirms a charge.
 
@@ -201,7 +204,18 @@ Pricing, availability and visible policies are product surface, not decoration.
 
 Legal requirements, not courtesies:
 
-- **14-day cancellation** (חוק הגנת הצרכן), stated plainly and not buried.
+- **14-day cancellation** (חוק הגנת הצרכן), stated plainly and not buried. The longer
+  period for some buyers belongs on the cancellation page, not on the homepage.
+- **"Cancel a purchase" is a visible footer link on every page.** It leads to a
+  prepared message, WhatsApp or email, and the phone. **Not a form**: a form would make
+  the site store buyers' details, and the privacy policy says that it does not.
+- **The legal text states facts about this code.** Online payment, a contact form,
+  analytics or another cookie means rewriting the terms and the privacy policy in the
+  same change. A changed text gets a new date in `lib/legal-dates.js`: the day it goes
+  live.
+- **The accessibility statement claims only what was checked**, and names Israeli
+  Standard 5568 AA as a target. She is a contact person, not an accessibility
+  coordinator. No overlay widget.
 - **Terms** (תקנון), a **shipping and cancellation policy**, and a **privacy policy**
   as real pages, linked from the footer.
 - **An accessibility statement** (הצהרת נגישות), and a site that really is

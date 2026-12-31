@@ -1,6 +1,6 @@
 # Project Overview
 
-A public, bilingual (Hebrew and English) website where **Orit Bar Shai** shows
+A public, bilingual (Hebrew and English) website where **Orit Bar-Shai** shows
 and sells her paintings. It is a **gallery**, so the work must be presented
 beautifully, and a **real store**, so availability and money must be right. The
 artist runs everything herself through the admin. She is not technical: judge
@@ -60,6 +60,8 @@ is opened.
   → data-layer.md
 - `saleChannel` is admin-facing only and is never rendered publicly.
   → data-layer.md
+- **The artist's ID number and address appear on the terms page and nowhere else**,
+  and are never written into this repository, in any file or message. → data-layer.md
 - Pages and components read data through the repositories in `lib/data`. Nothing
   outside `lib/data` imports `lib/data/artworks.js`. → data-layer.md
 - One accent, `--accent`, for interactive things only. The chrome must not
@@ -127,7 +129,9 @@ site is public, image-heavy and shared by link. Frontend and backend are one app
   dialog with the artist's WhatsApp, phone and email, and checkout is closed on
   the server. Online checkout, the payment return and the admin's orders are
   built, and proven only against a local stand-in: there is no Hyp account.
-- **The four legal pages are stubs.** Every other page is built.
+- **Every page is built, the four legal ones included.** They describe a site that
+  sells by contact and stores nothing about a buyer: a change to either makes them
+  false. → commerce.md
 - **Not built:** structured data; share images and hreflang on public pages other
   than the artwork page; gallery pagination (deliberately); an alt-text field in
   the admin; removing a main image without replacing it; a password reset.

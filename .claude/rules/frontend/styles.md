@@ -89,13 +89,15 @@ Every filled control darkens under the pointer by a matched step. One that does 
 
 ## The cart drawer
 
-From 40rem it has **no overlay**: the page beside it stays usable, so it is not a modal. Below 40rem it is a panel over a dimmed, locked page. It is pinned with
+From 40rem it has **no overlay**: the page beside it stays usable, so it is not a modal. Below 40rem it is a panel over a dimmed, locked page.
+**While it covers the page, Tab goes round inside it**; beside a usable page it does not hold focus. It is pinned with
 `inset-inline-end`, so one rule opens it from the correct side in both languages.
 
 ## Component styles
 
 - One `*.module.css` beside each component. No global class names, no framework, no component library, no CSS-in-JS. `app/globals.css` is the reset and base elements.
 - **The reset clears `fieldset` and `legend` on purpose.** The browser's default is a bevelled box that reads like a design. A fieldset that wants a border says so.
+- **What takes focus must not rest behind something fixed.** The header and the floating button set `scroll-padding` for the two edges; a new fixed bar adds its own height there.
 - Logical properties always. A rule written with `margin-left` looks right in English and wrong in Hebrew. See i18n.md.
 - **Mobile first, and responsive in CSS only**, never by measuring the viewport in JavaScript. Most visitors arrive on a phone from Instagram or WhatsApp.
 

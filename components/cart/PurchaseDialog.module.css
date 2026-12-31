@@ -208,3 +208,33 @@
     text-decoration-color: currentColor;
   }
 }
+
+/*
+  The small print's address: muted ink, underlined so it still reads as links,
+  and each a thumb's height without looking like a button.
+*/
+.policies {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--space-5);
+  margin-block-start: var(--space-4);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.policy {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  text-decoration: underline;
+  text-decoration-thickness: var(--border-hairline);
+  text-underline-offset: 0.2em;
+  transition: color var(--duration) var(--ease);
+}
+
+@media (hover: hover) {
+  .policy:hover {
+    color: var(--text-primary);
+  }
+}

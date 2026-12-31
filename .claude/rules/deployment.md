@@ -69,8 +69,8 @@ Development stays on the local Postgres.
 - **Every migration is applied to both databases by hand, to Neon before the code that
   needs it deploys**, and then compared with the local schema. There is no ledger, so ask
   the database.
-- **What a missing migration does.** Without 011 the build fails and names it. **012 to 016
-  do not fail the build**; they fail at runtime, on the live site:
+- **What a missing migration does.** Without 011 or 017 the build fails and names it. **012 to
+  016 do not fail the build**; they fail at runtime, on the live site:
   - 012: the first wrong password throws.
   - 013: every checkout past validation throws.
   - 014: every paying buyer is told the payment is not confirmed.
@@ -270,17 +270,18 @@ because the link is shared privately and because it also keeps AI crawlers off h
 - **`SALES_MODE` decided on purpose.** Unset is purchase by contact, which is how the site
   launches. The day it takes payment: every Hyp item below first, then `SALES_MODE=online` for
   production only, then a redeploy. **Never the other way round**, or buyers meet a checkout
-  that says buying is not open.
-- **The four legal pages with real text**: terms, shipping and cancellations, privacy,
-  accessibility. See commerce.md.
+  that says buying is not open. **The terms and the privacy policy are rewritten in the same
+  release**: today they say there is no payment on the site and no order is stored.
+- **The "last updated" date of the legal pages is the day they go live**, in
+  `lib/legal-dates.js`.
 - **A custom domain**, and `NEXT_PUBLIC_SITE_URL` set to it.
 - **Real photography.** Most works now serve the artist's own originals, but they are
   marketplace photographs, several with the frame in view, and one work is still a
   low-resolution stand-in.
 - **Her English read by a person.** The descriptions of the original sixteen works are machine
   translations written straight to the database. `year` is empty on the works.
-- **The site settings filled in on Neon**: About text, email, phone and portrait. An empty
-  field shows nothing on the site.
+- **The site settings filled in on Neon**: About text, email, phone, portrait, and the
+  business number and address for the terms page. An empty field shows nothing on the site.
 - **Both languages walked end to end**, including checkout, right-to-left included.
 - **The paid hosting tier**, from the day the site can take money.
 

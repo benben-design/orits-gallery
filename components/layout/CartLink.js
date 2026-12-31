@@ -28,7 +28,7 @@ import styles from './CartLink.module.css';
  * bar has the room and an unlabelled glyph is the one thing on a shop's header
  * a stranger has to guess at. On a phone the word is visually hidden, not
  * removed, so it is still the button's accessible name there. With something in
- * the cart the name becomes "Cart (2)", which still contains the visible word —
+ * the cart the name becomes "Cart: 2", which still contains the visible word —
  * what someone steering by voice sees is what they can say.
  */
 export default function CartLink({ label, labelWithCount }) {
@@ -52,6 +52,9 @@ export default function CartLink({ label, labelWithCount }) {
       <span className={styles.word}>
         <NavLabel>{label}</NavLabel>
       </span>
+      {/* Drawn as nothing. It keeps the visible text "Cart 1" rather than
+          "Cart1", so the name voice control hears contains what is on screen. */}
+      {' '}
 
       <span className={styles.iconWrap}>
         <ShoppingBag className={styles.icon} strokeWidth={1.5} aria-hidden="true" />

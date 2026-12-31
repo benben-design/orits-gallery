@@ -124,6 +124,8 @@ here could only count addresses that have accounts, and that difference would le
   `href` on every public page. Email and phone are not checked.
 - `shipping_fee_agorot` and `self_pickup_offered` have no default. Zero is allowed.
 - The portrait is all three columns or none. It has no alt column: the alt is her name.
+- `business_number` is nine digits as **text**, because an ID can start with a zero. The check digit is the
+  form's job. The business address is both languages or neither. Both are personal data: see data-layer.md.
 
 ## Rules
 

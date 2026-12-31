@@ -22,9 +22,9 @@ When you add a route, a component or a module, add its line in the same change. 
 ## `lib/`
 
 - `i18n/config.js`: languages, `localeHref`, `replaceLocaleInPath`. `i18n/dictionaries.js`: server-side loader. `i18n/interpolate.js`: placeholders in strings.
-- `data/works-repository.js`: every read and write of paintings. `data/orders-repository.js`: pricing, orders, settlement, release. `data/settings-repository.js`: the one settings row.
+- `data/works-repository.js`: every read and write of paintings. `data/orders-repository.js`: pricing, orders, settlement, release. `data/settings-repository.js`: the one settings row, with the business details as a read of their own.
 - `data/work-input.js`, `data/settings-input.js`: validation and normalising of the admin's two forms. `data/artworks.js`: seed fixture and shared constants. `data/image-manifest.json`: generated.
-- `db.js`: the one connection pool. `format.js`: prices, sizes, dates. `delivery.js`: methods and fees. `contact.js`: contact details to links. `revalidate.js`: clearing the public caches.
+- `db.js`: the one connection pool. `format.js`: prices, sizes, dates. `legal-dates.js`: the "last updated" date of each legal page, set by hand. `delivery.js`: methods and fees. `contact.js`: contact details to links. `revalidate.js`: clearing the public caches.
 - `sales-mode.js`: contact or online. `search-indexing.js`: the launch switch. `site-url.js`: absolute URLs. `public-routes.js`: what the sitemap offers. `translate.js`: Hebrew to English.
 - `image-host.js`: signs an upload, reads it back. `image-host-endpoint.js`: its host only. `image-loader.js`: every delivery URL. `image-widths.js`: every width.
 - `auth/password.js`: hashing. **Nothing calls `needsRehash` yet.** `auth/session.js`: the token. `auth/admin-session.js`: the cookie. `auth/admin-guard.js`: the page guard. `auth/admin-users.js`: the credential check. `auth/login-throttle.js`: sign-in limit. `auth/client-ip.js`: the client address.
@@ -41,7 +41,7 @@ When you add a route, a component or a module, add its line in the same change. 
 
 - `page.js`: home. `gallery/`: every published work, no filter. `art/[slug]/`: one painting, its metadata, breadcrumb and buy bar. `about/`: her story and three works. **Studio footage was tried on About and removed to keep the page simple.** `contact/`: WhatsApp, phone, email, social.
 - `cart/`: the whole cart, with no script. `checkout/`: guest checkout, closed in contact mode. `order/[id]/`: what happened to one order.
-- `legal/*`: four stubs.
+- `legal/*`: terms, shipping and cancellations (its `#cancel` section is where the footer's link lands), privacy, accessibility. **Terms is the only public page that reads the business details, so a build against a database without migration 017 fails there.**
 - `not-found.js`, `error.js`, `[...missing]/`: the public 404, the error page, and every unmatched path.
 
 **Admin, `(admin)/admin/`.** `layout.js`: the admin's root layout. `actions.js`: every admin Server Action. `api/translate/route.js`. `login/`: outside the guard.
@@ -65,6 +65,8 @@ When you add a route, a component or a module, add its line in the same change. 
 
 **`checkout/`**: `CheckoutForm`, `CheckoutSummary`.
 
+**`legal/`**: `LegalPage` (the shell and its sections), `LegalDetails` (number, address, phone, email), `CancelContacts` (the prepared cancellation message).
+
 **`admin/`**: `AdminLoginForm`, `AdminWorkForm`, `AdminSettingsForm`, `translated-field` (the translate-and-approve flow, one copy for both forms), `AdminImageUpload` (the main image and the portrait), `AdminAdditionalImages`, `image-upload` (the browser half they share), `unsaved-changes`. **The unsaved-changes warning does not cover the browser's back button: Next gives nothing to intercept.**
 
 **`ui/`**
@@ -72,7 +74,7 @@ When you add a route, a component or a module, add its line in the same change. 
 - Paintings: `ArtworkFrame` (never crops), `ArtworkCard`, `ArtworkWall`, `ArtworkDetail` (the artwork page's whole body, shared with the admin preview), `ArtworkGallery` (a work's images on its page), `ArtworkViewer` (full screen), `viewTrigger`, `lockPageScroll`.
 - About a painting: `Price`, `StatusBadge`, `statusPresentation` (the status table), `mediumLabel`, `ArtworkAssurances`, `AskAboutWork`.
 - `PortraitFrame`: the artist's photograph, the one still that crops.
-- Layout and text: `Container`, `Section`, `SectionHeading`, `SectionLabel`, `ButtonLink`, `StubPage`, `FallbackPage`, `SocialLinks`, `WhatsAppIcon`, `InstagramIcon`, `FacebookIcon`.
+- Layout and text: `Container`, `Section`, `SectionHeading`, `SectionLabel`, `ButtonLink`, `StubPage` (no page renders it now; `check:sitemap` knows a stub by it), `FallbackPage`, `SocialLinks`, `WhatsAppIcon`, `InstagramIcon`, `FacebookIcon`.
 
 ## `scripts/`
 
@@ -82,7 +84,7 @@ When you add a route, a component or a module, add its line in the same change. 
 
 ## `database/migrations/`
 
-001 works, 002 images, 003 orders, 004 admin users, 005 buyer locale, 006 sign-in limit, 007 order dates, 008 the catalogue as data, 009 delivery, 010 refund due, 011 site settings, 012 per-address limit, 013 checkout limit, 014 payment-return limit, 015 many starred works, 016 additional images.
+001 works, 002 images, 003 orders, 004 admin users, 005 buyer locale, 006 sign-in limit, 007 order dates, 008 the catalogue as data, 009 delivery, 010 refund due, 011 site settings, 012 per-address limit, 013 checkout limit, 014 payment-return limit, 015 many starred works, 016 additional images, 017 business details.
 
 ## `public/`
 

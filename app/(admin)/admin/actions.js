@@ -768,6 +768,21 @@ export async function saveMainImage(workId, publicId) {
  * ------------------------------------------------------------------ */
 
 /**
+ * What may be logged about a failed write to the settings row.
+ *
+ * **Never the error object itself.** A refused constraint carries the whole
+ * failing row in its `detail`, and that row holds her ID number and address.
+ */
+function withoutRowData(error) {
+  return {
+    name: error?.name,
+    message: error?.message,
+    code: error?.code,
+    constraint: error?.constraint,
+  };
+}
+
+/**
  * Saves the site settings form.
  *
  * **Verifies the session itself**, like every mutation here — the page guard
@@ -802,9 +817,9 @@ export async function saveSettings(previousState, formData) {
   try {
     await updateSiteSettingsRecord(validated.value);
   } catch (error) {
-    // Includes a missing row, whose message names migration 011 — for the log,
-    // not for her.
-    console.error('[admin] saveSettings failed', error);
+    // Includes a missing row or column, whose message names the migration — for
+    // the log, not for her.
+    console.error('[admin] saveSettings failed', withoutRowData(error));
     return { status: 'error', errors: { form: 'unexpected' }, values: submitted };
   }
 
@@ -863,7 +878,7 @@ export async function savePortrait(publicId) {
   try {
     saved = await setPortraitRecord(asset.image);
   } catch (error) {
-    console.error('[admin] savePortrait failed', error);
+    console.error('[admin] savePortrait failed', withoutRowData(error));
     return { ok: false, error: 'unexpected' };
   }
 

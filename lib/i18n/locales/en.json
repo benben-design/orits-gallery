@@ -1,9 +1,9 @@
 {
   "site": {
-    "artistName": "Orit Bar Shai",
+    "artistName": "Orit Bar-Shai",
     "wordmark": "Orit Bar Shai",
-    "title": "Orit Bar Shai - Paintings",
-    "description": "Original oil and pastel paintings by Orit Bar Shai - landscapes and still life, available directly from the studio.",
+    "title": "Orit Bar-Shai - Paintings",
+    "description": "Original oil and pastel paintings by Orit Bar-Shai - landscapes and still life, available directly from the studio.",
     "skipToContent": "Skip to main content"
   },
   "nav": {
@@ -15,14 +15,14 @@
     "primaryLabel": "Primary navigation",
     "languageLabel": "Choose language",
     "switchTo": "Switch to {language}",
-    "cartWithCount": "Cart ({count})",
+    "cartWithCount": "Cart: {count}",
     "whatsapp": "Message us on WhatsApp",
     "whatsappMessage": "Hi Orit, I'd love to hear more about your paintings"
   },
   "home": {
     "hero": {
       "positioning": "Art that tells a story",
-      "posterAlt": "Orit Bar Shai painting in her studio - a loaded brush meeting wet oil paint on canvas",
+      "posterAlt": "Orit Bar-Shai painting in her studio - a loaded brush meeting wet oil paint on canvas",
       "pauseMotion": "Stop the video",
       "playMotion": "Play the video",
       "cta": "View the paintings"
@@ -55,7 +55,7 @@
     },
     "story": {
       "heading": "About the artist",
-      "body": "Orit Bar Shai came to painting from the world of interior styling. For her, painting is a personal language - a way to look closely, pause a moment, and give new meaning to the simple things around us. In oil on canvas and pastel on paper she paints landscapes, flowers and fruit, in warm light and rich colour.",
+      "body": "Orit Bar-Shai came to painting from the world of interior styling. For her, painting is a personal language - a way to look closely, pause a moment, and give new meaning to the simple things around us. In oil on canvas and pastel on paper she paints landscapes, flowers and fruit, in warm light and rich colour.",
       "link": "More about the artist"
     }
   },
@@ -86,6 +86,7 @@
     "assuranceWithPickup": "{delivery}, or self pickup",
     "assuranceCancel": "14 days to cancel",
     "assurancePayment": "Secure payment",
+    "assurancePersonal": "Purchase arranged personally with the artist",
     "askQuestion": "A question about this painting?",
     "askMessage": "Hi Orit, I have a question about the painting “{title}”\n{url}",
     "unavailableSold": "This painting is no longer available. Looking for something similar?",
@@ -166,7 +167,8 @@
     "purchaseEmail": "Email",
     "purchaseMessageIntro": "Hi Orit, I would like to purchase:",
     "purchaseMessageLine": "{title}\n{url}",
-    "purchaseMessageTotal": "Total: {total}"
+    "purchaseMessageTotal": "Total: {total}",
+    "purchasePolicyNewTab": "{title} (opens in a new tab)"
   },
   "checkout": {
     "title": "Checkout",
@@ -195,7 +197,7 @@
     "submit": "Continue to secure payment",
     "submitting": "One moment…",
     "securityNote": "Payment is taken on Hyp’s secure page. Card details are never stored on this site.",
-    "paymentInfo": "Paintings from Orit Bar Shai: {count}",
+    "paymentInfo": "Paintings from Orit Bar-Shai: {count}",
     "testModeNote": "Test mode - no real charge is made.",
     "notConfigured": "Paying on the site is not available right now. Get in touch and we will complete the purchase together.",
     "unavailableTitle": "One of the paintings is no longer available",
@@ -247,29 +249,151 @@
     "unavailableNext": "You are welcome to look through the rest of the gallery, or get in touch and we will gladly help find something similar."
   },
   "legal": {
+    "updated": "Last updated: {date}",
     "terms": {
       "title": "Terms of use",
-      "body": "[PLACEHOLDER] Terms of use have not been written yet."
+      "description": "Who sells the paintings, how to buy one, and what to know before you do.",
+      "seller": {
+        "heading": "Who is selling",
+        "body": "The seller is Orit Bar-Shai.",
+        "number": "Business or ID number",
+        "address": "Address"
+      },
+      "paintings": {
+        "heading": "The paintings and prices",
+        "paragraphs": [
+          "Every painting is an original work, and only one of it exists.",
+          "Prices on the site are in Israeli shekels.",
+          "Orit also sells her paintings outside this site, so a painting shown here may already have been sold. Only she can give the final word that it is available."
+        ]
+      },
+      "buying": {
+        "heading": "How to buy",
+        "paragraphs": [
+          "A purchase is arranged personally with Orit. No payment is taken on the site.",
+          "Adding a painting to the cart is not a purchase, and it does not hold the painting.",
+          "The delivery date is agreed with the buyer before payment."
+        ]
+      },
+      "commissions": {
+        "heading": "Commissioned paintings",
+        "body": "For a painting made specially to order, the price, the delivery date and the cancellation terms are agreed in writing before the work begins."
+      },
+      "more": {
+        "heading": "Delivery, cancellation and privacy",
+        "body": "The full details are on these pages:"
+      }
     },
     "shipping": {
-      "title": "Shipping and returns",
-      "body": "[PLACEHOLDER] The shipping and returns policy has not been written yet."
+      "title": "Shipping and cancellations",
+      "description": "Insured delivery within Israel, and how to cancel a purchase.",
+      "delivery": {
+        "heading": "Delivery",
+        "insured": "The painting is sent insured, anywhere in Israel.",
+        "fee": "Delivery costs {fee}, one price for the whole country.",
+        "free": "Delivery is free.",
+        "date": "The delivery date is agreed with the buyer before payment.",
+        "pickup": "You can also collect the painting in person, by arrangement with Orit and with no delivery charge."
+      },
+      "cancel": {
+        "heading": "Cancelling a purchase",
+        "period": "You can cancel a purchase within 14 days of receiving the painting or of receiving the transaction details in writing, whichever is later.",
+        "longerPeriod": "People aged 65 and over, people with disabilities and new immigrants (up to five years) can cancel within four months of the same date, if the purchase included a conversation with Orit, a chat included.",
+        "notice": "You can give notice of cancellation by speaking or in writing.",
+        "prepared": "The written message is ready, and you can edit it before you send it.",
+        "whatsapp": "Cancel on WhatsApp",
+        "messageSubject": "Cancelling a purchase",
+        "message": "Hi Orit, I would like to cancel my purchase.\nFull name:\nPainting:\nDate I received the painting:",
+        "feeHeading": "Cancellation fee",
+        "fee": "The cancellation fee is at most 5% of the price or 100 shekels, whichever is lower.",
+        "noFee": "There is no fee if the painting has a defect, if it does not match what was agreed, if delivery is late, or if there was any other breach by the seller.",
+        "refundHeading": "Refund and returning the painting",
+        "refund": "The refund is made within 14 days of the notice of cancellation.",
+        "returning": "The buyer returns the painting at their own cost. If the reason is a defect, a mismatch, late delivery or another breach by the seller, Orit collects the painting."
+      }
     },
     "privacy": {
       "title": "Privacy policy",
-      "body": "[PLACEHOLDER] The privacy policy has not been written yet."
+      "description": "What the site keeps, what happens to the details you give Orit, and how to ask to see or delete them.",
+      "sections": [
+        {
+          "heading": "What the site does not have",
+          "paragraphs": [
+            "The site has no visitor accounts, no newsletter, no analytics and no advertising cookies.",
+            "Orders and buyers’ details are not stored on the site."
+          ]
+        },
+        {
+          "heading": "The cart cookie",
+          "paragraphs": [
+            "The site uses one cookie, which remembers the paintings you added to the cart. It is kept for 30 days."
+          ]
+        },
+        {
+          "heading": "When you contact Orit",
+          "paragraphs": [
+            "If you get in touch on WhatsApp, by email or by phone, you give your details directly to Orit, and she uses them to handle your request.",
+            "The law does not oblige you to give them, but a purchase cannot be completed without them.",
+            "The courier receives what is needed to deliver the painting.",
+            "Documents the law requires are kept as the law requires.",
+            "WhatsApp has its own privacy policy."
+          ]
+        },
+        {
+          "heading": "Where the site runs",
+          "paragraphs": [
+            "The site and its database are hosted in the United States, and the images are served by Cloudinary.",
+            "Technical data such as an IP address may be processed to run the site and prevent abuse."
+          ]
+        }
+      ],
+      "rights": {
+        "heading": "Seeing, correcting and deleting",
+        "body": "You can ask to see your details, to correct them or to delete them.",
+        "contact": "The contact person for privacy is Orit Bar-Shai."
+      }
     },
     "accessibility": {
       "title": "Accessibility statement",
-      "body": "[PLACEHOLDER] The accessibility statement has not been written yet."
+      "description": "What was checked on this site for accessibility, what is not perfect yet, and who to contact.",
+      "sections": [
+        {
+          "heading": "The target",
+          "paragraphs": [
+            "The target for this site is Israeli Standard 5568, level AA.",
+            "This is the target, not a statement that the site already meets the standard in full."
+          ]
+        },
+        {
+          "heading": "What was checked",
+          "paragraphs": [
+            "The home page, the gallery, the page of one painting, the cart, the purchase dialog, the contact page and the legal pages were checked, in Hebrew and in English, at phone and computer widths.",
+            "The check included an automated scan, a full pass by keyboard, a check that you can see where you are at every step, opening and closing the cart and the purchase dialog, and zooming to 200%."
+          ]
+        },
+        {
+          "heading": "What is not perfect yet",
+          "paragraphs": [
+            "When the cart is open on a wide screen, the keyboard can reach links that are underneath it and cannot be seen. The Escape key closes the cart.",
+            "The description of a painting for a screen reader gives its title, and does not describe what is in the picture.",
+            "The site has not yet been checked with a screen reader or with people with disabilities, and it was checked in one browser only."
+          ]
+        }
+      ],
+      "contact": {
+        "heading": "Who to contact",
+        "body": "If something on the site is not accessible, you can get in touch and say what happened and on which page.",
+        "person": "The contact person for accessibility is Orit Bar-Shai."
+      }
     }
   },
   "footer": {
-    "tagline": "Oil and pastel paintings from Orit Bar Shai’s studio",
+    "tagline": "Oil and pastel paintings from Orit Bar-Shai’s studio",
     "siteLabel": "Explore",
     "followLabel": "Follow",
     "contactLabel": "Contact",
     "legalLabel": "Legal",
+    "cancelPurchase": "Cancel a purchase",
     "social": {
       "instagram": "Instagram",
       "facebook": "Facebook"
@@ -468,7 +592,8 @@
           "about": "About",
           "contact": "Contact",
           "social": "Social media",
-          "delivery": "Delivery and pickup"
+          "delivery": "Delivery and pickup",
+          "business": "Business details"
         },
         "aboutHe": "About text (Hebrew)",
         "aboutEn": "About text (English)",
@@ -479,12 +604,18 @@
         "facebookUrl": "Facebook link",
         "shippingFee": "Shipping (ILS)",
         "selfPickupOffered": "Offer self-pickup",
+        "businessNumber": "Business or ID number",
+        "businessAddressHe": "Business address (Hebrew)",
+        "businessAddressEn": "Business address (English)",
         "hints": {
           "about": "Saved in both languages together. Clearing both leaves the About page without text.",
           "whatsappNumber": "Write the number as you normally would, for example 052-4321817.",
           "social": "The username, for example @gitahome, or the full address of the page as it appears in the browser address bar.",
           "shippingFee": "One flat rate anywhere in Israel. 0 means free shipping. Changing it does not change orders already placed.",
-          "selfPickupOffered": "When this is off, buyers can only choose shipping. Orders already placed do not change."
+          "selfPickupOffered": "When this is off, buyers can only choose shipping. Orders already placed do not change.",
+          "business": "These details appear on the terms page only, and on no other page. A field left empty is simply not shown.",
+          "businessNumber": "Nine digits, including a leading zero if there is one.",
+          "businessAddressEn": "The address is saved in both languages together. Type the English yourself, so that the address is not sent to a translation service."
         },
         "save": "Save settings",
         "submitting": "Saving…",
@@ -499,6 +630,9 @@
           "notALink": "That does not look like a web address. The easiest way is to copy it from the browser address bar.",
           "aboutEnglishRequired": "The English text is missing. Translate it from the Hebrew or write it by hand.",
           "aboutHebrewRequired": "The Hebrew text is missing. The About text is saved in both languages together.",
+          "businessNumberInvalid": "That number does not look right. It needs nine digits, including a leading zero if there is one. Check for a typing mistake.",
+          "addressEnglishRequired": "The English address is missing. The address is saved in both languages together.",
+          "addressHebrewRequired": "The Hebrew address is missing. The address is saved in both languages together.",
           "notSignedIn": "Your session has ended. Sign in again and try once more.",
           "unexpected": "Something went wrong while saving. Please try again."
         }

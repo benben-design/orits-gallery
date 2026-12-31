@@ -62,5 +62,7 @@ bug here.
 ## Links
 
 `next/link` for every internal link, with an href from `localeHref`. A bare `<a>` reloads the page.
+**The footer's cancellation link is a plain `<a>` on purpose**: it ends in `#cancel`, and `next/link` scrolls there without moving keyboard focus, and does
+nothing on a second press.
 
 Components are grouped by area under `components/`, and each homepage section is its own component.

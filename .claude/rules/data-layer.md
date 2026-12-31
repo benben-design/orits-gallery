@@ -6,7 +6,11 @@ paths:
   - 'app/**/works/**'
   - 'app/**/admin/actions.js'
   - 'app/sitemap.js'
-  - 'components/admin/AdminWorkForm.js'
+  - 'components/admin/{AdminWorkForm,AdminSettingsForm}.js'
+  - 'components/legal/**'
+  - 'components/layout/SiteFooter.js'
+  - 'components/cart/PurchaseDialog.js'
+  - 'app/**/legal/**'
   - 'scripts/{seed-local-database,generate-image-manifest}.mjs'
 ---
 
@@ -31,6 +35,15 @@ is what stands between a draft and a visitor.
 - **Exactly two reads of works are admin-scoped**: `getWorkById` and `getWorksForAdmin`. **Add an admin read rather
   than loosen a public one**: widening one line would publish every draft.
 - The admin's preview renders the public page body from an admin-scoped read. One component, two routes, two scopes.
+
+## The business details
+
+The artist's ID number and address are personal, so **`getSiteSettings` does not return them**. The public layout calls it
+for every page and passes values to client components, so a field added there reaches the whole site.
+`getBusinessDetails` is a read of its own, for the terms page and the admin's settings form only.
+
+- **A link to the terms page carries `prefetch={false}`**, or other pages would download them in advance.
+- **A failed save logs the error without its row**: Postgres puts the whole row in a constraint error's detail.
 
 ## Money
 

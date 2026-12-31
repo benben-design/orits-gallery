@@ -33,9 +33,10 @@ const DRAG_FLICK_VELOCITY = 0.5;
  *
  * **No overlay behind it**, which is a decision rather than an omission: the
  * page stays visible and usable, so adding a painting does not interrupt
- * browsing. It also means this is not a modal, so there is no focus trap and
- * nothing is hidden from assistive technology — `aria-modal` is deliberately
- * absent rather than set to a value that would not be true.
+ * browsing. It also means this is not a modal: nothing is hidden from assistive
+ * technology, and `aria-modal` is deliberately absent rather than set to a value
+ * that would not be true. The one exception is Tab, which stays inside the panel
+ * at the widths where the panel covers the page; see the key handler below.
  *
  * The keyboard is still handled properly: opening moves focus into the panel,
  * Escape closes it, and closing returns focus to whatever opened it.
@@ -78,6 +79,7 @@ export default function CartDrawer({ dictionary, locale }) {
   } = useCart();
   const closeRef = useRef(null);
   const panelRef = useRef(null);
+  const scrimRef = useRef(null);
 
   /*
     The live gesture, in a ref rather than state: it changes on every pointer
@@ -94,12 +96,36 @@ export default function CartDrawer({ dictionary, locale }) {
   */
   const closingSign = getDirection(locale) === 'rtl' ? -1 : 1;
 
-  /* Escape closes, from anywhere — the panel does not hold focus captive. */
+  /*
+    Escape closes, from anywhere.
+
+    Tab goes round inside the panel while it covers the page, and only then: a
+    keyboard that walked out would be on a control nobody can see. That is a
+    phone, where the scrim takes what the panel leaves, and any width at which
+    the panel fills the window, a desktop at 200% zoom included. On a wider
+    screen the page beside the panel stays in use, and focus is not held
+    captive. Both are measured, so the widths are written only in the stylesheet.
+  */
   useEffect(() => {
     if (!open) return undefined;
 
     const onKeyDown = (event) => {
       if (event.key === 'Escape') closeCart();
+      if (event.key !== 'Tab') return;
+
+      const covered =
+        getComputedStyle(scrimRef.current).display !== 'none' ||
+        panelRef.current.offsetWidth >= document.documentElement.clientWidth;
+      if (!covered) return;
+
+      const stops = [...panelRef.current.querySelectorAll('a[href], button')].filter(
+        (control) => control.tabIndex >= 0
+      );
+      const edge = event.shiftKey ? stops[0] : stops.at(-1);
+      if (document.activeElement !== edge) return;
+
+      event.preventDefault();
+      (event.shiftKey ? stops.at(-1) : stops[0]).focus();
     };
 
     document.addEventListener('keydown', onKeyDown);
@@ -243,6 +269,7 @@ export default function CartDrawer({ dictionary, locale }) {
         and a screen reader already have.
       */}
       <div
+        ref={scrimRef}
         className={[styles.scrim, open ? styles.scrimOpen : ''].filter(Boolean).join(' ')}
         onClick={closeCart}
         aria-hidden="true"
